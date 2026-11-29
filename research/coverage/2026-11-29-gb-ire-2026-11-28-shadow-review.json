@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-29",
+  "observed_at": "2026-11-29T09:18:59Z",
+  "race_date": "2026-11-28",
+  "scope": "public source pointers and original research notes only; not a licensed runner archive",
+  "races": [
+    {
+      "course": "Newbury",
+      "time": "12:00",
+      "reported_starters": 13,
+      "source": "https://www.attheraces.com/results/28-November-2026",
+      "note": "Novice race; missing official marks must remain unknown."
+    },
+    {
+      "course": "Newbury",
+      "time": "12:35",
+      "reported_starters": 10,
+      "source": "https://betsandhorses.co.uk/results/newbury/2026-11-28/12-35/",
+      "note": "Two withdrawals and one fall; distinguish declarations, starters and finishers."
+    },
+    {
+      "course": "Newbury",
+      "time": "13:10",
+      "reported_starters": 17,
+      "source": "https://www.oddschecker.com/horse-racing/results/2026-11-28/newbury",
+      "note": "One withdrawal; reconcile active field."
+    },
+    {
+      "course": "Newbury",
+      "time": "14:20",
+      "reported_starters": null,
+      "source": "https://www.racingpost.com/results/36/newbury/2026-11-28/931710/",
+      "note": "First two reported marks differ by 3lb, matching nominal weight difference; achieved figures absent in retrieved excerpt. Do not infer achieved figures from result."
+    }
+  ],
+  "coverage": {
+    "race_references": 4,
+    "known_starter_references": 40,
+    "licensed_runner_records": 0,
+    "official_achieved_figures": 0,
+    "frozen_cards": 0,
+    "cumulative_unique_count": null
+  },
+  "experiment": {
+    "status": "proposed_not_fitted",
+    "market": "same timestamp normalized inverse decimal odds for all active runners",
+    "booking": "estimate rider rarity from prior eligible rides only; hierarchical shrinkage by yard and race code; control claim, availability, price, class and trainer volume",
+    "validation": "race-grouped chronological folds; paired race-level log loss and Brier differences with block bootstrap by meeting date; report top1/3/5, coverage and calibration; keep missing odds out of paired comparison and report exclusions",
+    "negative_control": "shuffle booking flags within eligible matched strata in training only; no automatic bonus"
+  },
+  "blockers": [
+    "repository public; private rights-cleared archive not established",
+    "no verified timestamped full-field prior histories or sectional pars in sample",
+    "no eligible paired frozen predictions for this sample"
+  ],
+  "unchanged": [
+    "A",
+    "B1",
+    "live tips",
+    "paper ledger"
+  ]
+}
