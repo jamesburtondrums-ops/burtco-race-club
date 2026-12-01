@@ -78,6 +78,45 @@ export function settleTicket(ticket){
  }
  return {status:'settled',stake,returns:fixed(returns)};
 }
+// Compare the same settled singles under three price assumptions. Archived
+// bookmaker prices can explain the display, but only the original quote enters
+// the original-quote scenario.
+export function comparePaperPrices(entries){
+ const summary={priced:0,voided:0,excluded:0,sp:{stakes:0,returns:0},display:{stakes:0,returns:0},
+  originalQuote:{count:0,stakes:0,returns:0},sameQuoteCohortSP:{stakes:0,returns:0}};
+ for(const entry of entries){
+  const result=entry.result;
+  if(nr(String(result?.status||''))){summary.voided++;continue}
+  const sp=result?.sp;
+  const clearResult=result&&(!/user.reported|pending|provisional|dead.?heat/i.test(
+   [result.status,result.source].join(' ')));
+  const stake=number(entry.winStake)+number(entry.placeStake);
+  if(!clearResult||price(sp)===null||stake<=0){summary.excluded++;continue}
+  const reported=settleEntry({...entry,selectionOdds:null,settlementOdds:sp,priceBasis:undefined,bestAvailableOdds:null});
+  const shown=settleEntry(entry);
+  if(!['won','placed','lost'].includes(reported.status)||!['won','placed','lost'].includes(shown.status)){
+   summary.excluded++;continue;
+  }
+  summary.priced++;
+  for(const [bucket,amount] of [[summary.sp,reported.returns],[summary.display,shown.returns]]){
+   bucket.stakes+=stake;bucket.returns+=amount;
+  }
+  const quote=entry.selectionOdds;
+  if(price(quote)===null)continue;
+  const original=settleEntry({...entry,selectionOdds:quote,settlementOdds:quote,priceBasis:undefined,bestAvailableOdds:null});
+  summary.originalQuote.count++;
+  summary.originalQuote.stakes+=stake;
+  summary.originalQuote.returns+=original.returns;
+  summary.sameQuoteCohortSP.stakes+=stake;
+  summary.sameQuoteCohortSP.returns+=reported.returns;
+ }
+ for(const bucket of [summary.sp,summary.display,summary.originalQuote,summary.sameQuoteCohortSP]){
+  bucket.returns=fixed(bucket.returns);
+  bucket.profit=fixed(bucket.returns-bucket.stakes);
+  bucket.roiPercent=bucket.stakes?fixed(100*bucket.profit/bucket.stakes):null;
+ }
+ return summary;
+}
 export function summarizeDay(ledger,date){
  const entries=(ledger.entries||[]).filter(x=>x.date===date);
  const tickets=(ledger.lucky15Tickets||[]).filter(x=>x.date===date);

@@ -2,7 +2,7 @@
 // Regression checks for stake-inclusive pound-sterling paper returns.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {settleEntry,settleTicket} from '../functions/_lib/backoffice-stats.mjs';
+import {comparePaperPrices,settleEntry,settleTicket} from '../functions/_lib/backoffice-stats.mjs';
 
 const win=(odds,stake=10)=>({betType:'win',winStake:stake,placeStake:0,priceBasis:'early',selectionOdds:odds,result:{position:1}});
 const ew=(odds,position,runnerCount=10)=>({betType:'each-way',winStake:5,placeStake:5,priceBasis:'early',selectionOdds:odds,runnerCount,result:{position}});
@@ -89,4 +89,25 @@ test('best documented bookmaker odds on each-way place are used with paper terms
 test('a non-runner still refunds stake even when a better bookmaker quote exists',()=>{
  const e={...ew('15/2',3),bestAvailableOdds:'11/1',result:{status:'NR'}};
  assert.deepEqual(settleEntry(e),{status:'void',returns:10});
+});
+
+test('paper price audit compares matched singles and gives the original quote its own SP cohort',()=>{
+ const result={position:1,status:'Weighed in',sp:'2/1'};
+ const entries=[
+  {...win('3/1'),bestAvailableOdds:'5/1',settlementOdds:'9/2',result},
+  {...win('3/1–4/1'),priceBasis:undefined,settlementOdds:'2/1',result},
+  {...win('4/1'),result:{...result,status:'User reported'}},
+  {...win('7/4'),result:{status:'NR'}},
+ ];
+ const undo=structuredClone(entries);
+ const comparison=comparePaperPrices(entries);
+ assert.deepEqual(entries,undo,'audit keeps the source ledger immutable');
+ assert.equal(comparison.priced,2);
+ assert.equal(comparison.voided,1);
+ assert.equal(comparison.excluded,1);
+ assert.deepEqual(comparison.sp,{stakes:20,returns:60,profit:40,roiPercent:200});
+ assert.deepEqual(comparison.display,{stakes:20,returns:90,profit:70,roiPercent:350});
+ assert.deepEqual(comparison.originalQuote,{count:1,stakes:10,returns:40,profit:30,roiPercent:300});
+ assert.deepEqual(comparison.sameQuoteCohortSP,{stakes:10,returns:30,profit:20,roiPercent:200});
+ assert.equal(comparePaperPrices([]).sp.roiPercent,null);
 });
