@@ -3,22 +3,29 @@
 // change the live tip algorithm from this script.
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const round=x=>Math.round(x*10000)/10000;
+const instant=value=>typeof value==='string'&&/(?:Z|[+-]\d{2}:\d{2})$/.test(value)?Date.parse(value):NaN;
 function normalizeRace(race){
  if(!race?.raceId||!/^20\d{2}-\d\d-\d\d$/.test(String(race.date||'')))return null;
  if(!Array.isArray(race.runners)||race.runners.length<2)return null;
- if(!race.offAt||!Number.isFinite(Date.parse(race.offAt)))return null;
- if(race.offAt.slice(0,10)!==race.date)return null;
+ if(!Number.isFinite(instant(race.offAt))||race.offAt.slice(0,10)!==race.date)return null;
+ const off=instant(race.offAt);
+ const decision=race.decisionAt===undefined?null:instant(race.decisionAt);
+ if(decision!==null&&(!Number.isFinite(decision)||decision>=off))return null;
+ const preDecision=stamp=>{
+  const when=instant(stamp);
+  return Number.isFinite(when)&&when<off&&(decision===null||when<=decision);
+ };
  if(new Set(race.runners.map(r=>r.horse)).size!==race.runners.length)return null;
  if(race.runners.filter(r=>r.finishingPosition===1).length!==1)return null;
  if(race.runners.some(r=>!finite(r.marketDecimalOdds)||r.marketDecimalOdds<=1||
-  !Number.isFinite(Date.parse(r.marketQuoteAt))||Date.parse(r.marketQuoteAt)>=Date.parse(race.offAt)))
+  !preDecision(r.marketQuoteAt)))
   return null;
  const inverse=race.runners.map(r=>1/r.marketDecimalOdds);
  const sum=inverse.reduce((a,b)=>a+b,0);
  if(!sum)return null;
  const runners=race.runners.map((r,i)=>{
   const modelValid=finite(r.modelWinProbability)&&r.modelWinProbability>=0&&r.modelWinProbability<=1
-   &&Number.isFinite(Date.parse(r.modelForecastAt))&&Date.parse(r.modelForecastAt)<Date.parse(race.offAt);
+   &&preDecision(r.modelForecastAt);
   return {horse:r.horse,actualWinner:r.finishingPosition===1?1:0,
    marketProbability:inverse[i]/sum,modelProbability:modelValid?r.modelWinProbability:null};
  });
@@ -71,7 +78,7 @@ export function evaluateHeldOutRaces(races,opts={}){
   topPickWinRatePoints:round(proposed.topPickWinRate-pairedBaseline.topPickWinRate)
  }:null;
  const comparable=usableModel.length>=minTestRaces&&usableModel.length/holdout.length>=.8;
- return {ready:true,status:comparable?'candidate_evaluation_only':'no_comparable_model_forecasts',
+ return {ready:true,totalValidRaces:prepared.length,missingOrInvalid:races.length-prepared.length,status:comparable?'candidate_evaluation_only':'no_comparable_model_forecasts',
   trainAndTuneRaces:development.length,heldOutRaces:holdout.length,
   heldOutFrom:heldOutStart,holdoutRacesWithModel:usableModel.length,
   marketBaseline:baseline,pairedMarketBaseline:pairedBaseline,candidateModel:proposed,
