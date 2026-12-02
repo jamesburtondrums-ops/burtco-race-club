@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-02",
+  "observed_at": "2026-12-02T09:34:58Z",
+  "race_date": "2026-12-01",
+  "retrospective": true,
+  "repository_visibility": "public",
+  "sources": [
+    "https://www.sportinglife.com/racing/meeting/2026-12-01/sedgefield/122863",
+    "https://www.sportinglife.com/racing/meeting/2026-12-01/wolverhampton/122865",
+    "https://kickthebookies.com/results/2026/12/01/",
+    "https://race.watch/racing-today"
+  ],
+  "coverage": {
+    "reviewed_races": 4,
+    "reported_starters": 32,
+    "rights_cleared_runner_records": 0,
+    "achieved_figures": 0,
+    "frozen_cards": 0,
+    "cumulative_unique": null
+  },
+  "cases": [
+    {
+      "course": "Sedgefield",
+      "time": "13:00",
+      "starters": 4,
+      "withdrawals": 4
+    },
+    {
+      "course": "Sedgefield",
+      "time": "14:00",
+      "starters": 6,
+      "withdrawals": 5
+    },
+    {
+      "course": "Wolverhampton",
+      "time": "16:45",
+      "starters": 10,
+      "withdrawals": 3
+    },
+    {
+      "course": "Wolverhampton",
+      "time": "16:15",
+      "starters": 12
+    }
+  ],
+  "notes": [
+    "Correct aggregate starters for four cases is 32; use case-level sum as authoritative.",
+    "Sedgefield meeting page mixes results and scheduled cards; exclude unconfirmed races.",
+    "Clonmel 12:20 sources disagree on whether 16 denotes starters or declarations; quarantine.",
+    "No third-party runner histories copied."
+  ],
+  "experiment": {
+    "status": "not fitted",
+    "baseline": "normalize full-field contemporaneous decimal odds",
+    "feature": "booking rarity conditional on eligible available riders, trainer volume and mount quality",
+    "validation": "chronological race-grouped holdouts; shrinkage; paired log loss and Brier; top1/3/5; calibration; coverage; sensitivity",
+    "gate": "exclude incomplete fields and post-freeze inputs; no automatic booking or headgear bonus"
+  },
+  "frozen_models_changed": false,
+  "live_changed": false
+}
