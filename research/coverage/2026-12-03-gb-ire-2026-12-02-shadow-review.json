@@ -1,0 +1,54 @@
+{
+  "review_date": "2026-12-03",
+  "observation_timestamp": "2026-12-03T09:37:48Z",
+  "timestamp_kind": "run reference time, not original publication time",
+  "race_date": "2026-12-02",
+  "status": "retrospective research only",
+  "sources": [
+    "https://www.attheraces.com/results/02-December-2026",
+    "https://www.sportinglife.com/racing/meeting/2026-12-02/dundalk/122890",
+    "https://www.sportinglife.com/racing/results/2026-12-02/dundalk/951311/irish-stallion-farms-ebf-maiden"
+  ],
+  "coverage": {
+    "meeting": "Dundalk",
+    "reviewed_races": 4,
+    "reported_starters": 44,
+    "rights_cleared_runner_records": 0,
+    "achieved_figures": 0,
+    "frozen_cards": 0,
+    "cumulative_unique_verified": null
+  },
+  "findings": [
+    "Four cross-checked race references span maiden, claiming, auction and handicap conditions. Do not pool raw times across race types as sectional pars.",
+    "Opening juvenile race illustrates why start execution and subsequent recovery should be separate features, and why a single observation cannot establish habitual style.",
+    "Claiming and handicap conditions require separate matched cohorts; rider allowances and eligibility must be checked before interpreting booking strength."
+  ],
+  "experiment": {
+    "status": "proposed, not fitted",
+    "baseline": "same-cutoff normalized full-field market probabilities",
+    "challenger": "race-normalized log-market offset plus regularized booking covariates; fit only on earlier races",
+    "controls": [
+      "trainer usual rider frequency",
+      "mount quality",
+      "eligibility and availability",
+      "claim",
+      "race type",
+      "trainer volume"
+    ],
+    "evaluation": [
+      "paired race-level log loss",
+      "Brier score",
+      "top1/top3/top5",
+      "calibration",
+      "coverage",
+      "race-day block uncertainty"
+    ],
+    "missing": "rights-cleared complete histories, contemporaneous odds, official achieved figures, sectional pars"
+  },
+  "blockers": [
+    "Repository visibility confirmed public; no third-party runner dataset stored",
+    "Cumulative deduplication and eligible sample not verified",
+    "No ChatGPT Space returned by listing"
+  ],
+  "preservation": "No model, live tips or ledger changes"
+}
