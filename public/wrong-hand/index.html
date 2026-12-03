@@ -36,6 +36,11 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
 @media(max-width:600px){main{padding:12px 12px 24px}.hero h1{font-size:54px;letter-spacing:-2px}.hero p{font-size:17px}.grid{gap:12px}.card{padding:18px;border-radius:16px}.ruleGrid{grid-template-columns:1fr}.rule{min-height:0}.ruleHero{padding:10px 0}.ruleHero h1{font-size:46px}.hostActions{grid-template-columns:1fr}.lobbyTeams{grid-template-columns:1fr}.scoreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{max-width:none;width:100%;min-height:100vh;padding:0}.phone header{background:#173c28;color:#fff;border-radius:0 0 18px 18px;margin:-12px -12px 16px;padding:15px 14px}.phone header b{color:#ffe29a}.phone header span{color:#fff}.modebar{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.modebar button{white-space:nowrap}}
 @media(max-width:700px) and (orientation:portrait){body.artist-mode #artistRound .card>*:not(.portraitRotate){display:none!important}body.artist-mode #artistRound .card{min-height:calc(100vh - 24px);display:grid;place-items:center;background:var(--green);border-color:var(--gold)}body.artist-mode .portraitRotate{display:grid!important;place-items:center;text-align:center;color:#fff;padding:28px}.portraitRotate strong{display:block;font-family:Georgia,serif;color:#ffe4a0;font-size:34px;margin:12px 0}.portraitRotate span{font-size:52px;display:block;transform:rotate(90deg)}}
 @media(orientation:landscape) and (max-height:620px){body.artist-mode #app>header,body.artist-mode #demoModes{display:none!important}body.artist-mode main{max-width:none;padding:6px;min-height:0}body.artist-mode #artistRound{max-width:none;width:100%;margin:0}.artistLandscape{grid-template-columns:220px minmax(0,1fr);gap:8px}.artistInfo{padding:10px!important}.artistInfo h1{font-size:24px;margin:4px 0}.artistWord{padding:10px;margin:6px 0}.artistWord strong{font-size:30px}.artistCanvasArea{padding:8px!important}.artistCanvasArea .artistDrawHead{margin:0 0 4px}.artistCanvasArea .artistDrawHead h2{font-size:18px}.artistCanvasArea .drawStage{height:calc(100vh - 92px);min-height:0;max-height:none}.drawTools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}.drawTools button{padding:8px 5px;font-size:13px}.drawTools #clearDraw{grid-column:auto!important}.artistInfo .footerNote{font-size:10px;margin-top:8px}.artistInfo .handBadge{font-size:12px}}
+/* Preserve the same 8:5 drawable rectangle on every display. */
+.artistCanvasArea .drawStage{height:auto;min-height:0;max-height:none;width:min(100%,calc((100dvh - 130px)*1.6));margin-inline:auto}
+.artistCanvasArea .drawCanvas,.drawCanvas{width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+@media(orientation:landscape) and (max-height:620px){body.artist-mode main{padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}.artistLandscape{grid-template-columns:minmax(120px,24%) minmax(0,1fr)}.artistCanvasArea .drawStage{width:min(100%,calc((100dvh - 86px)*1.6));height:auto;min-height:0;max-height:none}.artistInfo .artistWord strong{font-size:clamp(16px,3.5vw,30px)}.artistCanvasArea .drawCanvas{height:auto;aspect-ratio:8/5}.artistCanvasArea .drawTools{margin-top:5px}}
+body.projector-mode main{max-width:none;padding:10px 20px}body.projector-mode #app>header{display:none}.projectorDraw{max-width:min(100%,calc((100dvh - 230px)*1.6));margin:8px auto}.projectorTop{max-width:none}.projectorTop h1{font-size:clamp(26px,4vw,56px)}.projectorTop .timer{font-size:clamp(36px,5vw,65px)}
 </style>
 </head>
 <body>
@@ -232,7 +237,7 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
 <script>
 (function(){
   var teams=Array.from({length:8},function(_,i){return {name:'Team '+(i+1),score:0};});
-  var words=['PINEAPPLE','WHEELBARROW','PENGUIN','TOOTHBRUSH','VOLCANO','GIRAFFE','HELICOPTER','POPCORN','MERMAID','SHOPPING TROLLEY','SNOWMAN','ROLLERCOASTER'];
+  var words=["SAGGY BOOBS","FARTING DOG","HAIRY ARMPIT","DRUNK SANTA","BUILDERS' BUM","POLE DANCING","FAT CAT","BANANA HAMMOCK","MAN ON THE TOILET","BALD WOMAN","DOUBLE CHIN","NOSE PICKING","DANCING CHICKEN","BEER BELLY","FLASHER","DOGGY BUM","GRANNY IN A BIKINI","SMELLY FEET","WEDGIE","EXPLODING TOILET","FALSE TEETH","BUM CRACK","PUKING MAN","HAIRY NIPPLES","TURKEY WEARING GLASSES","STRIPPER","DOG HUMPING A LEG","MAN IN A BRA","COW FARTING","UGLY BABY"];
   var state={phase:'lobby',round:1,artist:0,team:1,time:60,running:false,buzzed:null,word:words[0]};
   var ticker=null,heartbeat=null,mode='host';
   var sb=null,gameChannel=null,drawChannel=null,gameConnected=false,drawConnected=false;
@@ -245,7 +250,7 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
   var explicitMode=!!(qs('play')||qs('artist')||qs('screen')||qs('host'));
   if(qs('play')) mode='team'; else if(qs('artist')) mode='artist'; else if(qs('screen')) mode='projector'; else mode='host';
   if(explicitMode)document.getElementById('demoModes').classList.add('hidden');
-  document.body.classList.toggle('artist-mode',mode==='artist');
+  document.body.classList.toggle('artist-mode',mode==='artist');document.body.classList.toggle('projector-mode',mode==='projector');
 
   function makeQR(){
     var q=document.getElementById('qr'); var seed=[1,1,1,1,0,1,0,1,1,1,1,1,0,0,1,1,0,1,1,0,0,1,1,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,0,0,1,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,0,1,0,1,1,0,1,1,0,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,0,1,0,1,1,0,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,1,1,1];
@@ -268,7 +273,7 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
   }
   function setMode(newMode){
     mode=newMode;
-    document.body.classList.toggle('artist-mode',mode==='artist');
+    document.body.classList.toggle('artist-mode',mode==='artist');document.body.classList.toggle('projector-mode',mode==='projector');
     document.querySelectorAll('#demoModes button').forEach(function(b){b.classList.toggle('active',b.dataset.mode===mode);});
     render();
     if(mode==='projector'||mode==='host')requestDrawing();
@@ -374,12 +379,12 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
   }
   function redrawCanvases(){canvases().forEach(function(canvas){blankCanvas(canvas);drawingHistory.forEach(function(s){paintSegment(canvas,s);});});render();}
   function addSegment(seg,send){
-    if(!seg)return;drawingHistory.push(seg);if(drawingHistory.length>6000)drawingHistory=drawingHistory.slice(-6000);canvases().forEach(function(canvas){paintSegment(canvas,seg);});
+    if(!seg)return;drawingHistory.push(seg);canvases().forEach(function(canvas){paintSegment(canvas,seg);});
     document.getElementById('artistCanvasPlaceholder').classList.add('hidden');document.getElementById('hostCanvasPlaceholder').classList.add('hidden');document.getElementById('projectorCanvasPlaceholder').classList.add('hidden');
     if(send)sendDraw('segment',{round:state.round,segment:seg});
   }
   function sendDraw(event,payload){if(drawChannel&&drawConnected)drawChannel.send({type:'broadcast',event:event,payload:payload||{}});}
-  function syncDrawing(){sendDraw('sync',{round:state.round,segments:drawingHistory.slice(-6000)});}
+  function syncDrawing(){sendDraw('sync',{round:state.round,segments:drawingHistory.slice()});}
   function requestDrawing(){sendDraw('request-drawing',{round:state.round});}
   function clearDrawing(send){drawingHistory=[];currentPoint=null;canvases().forEach(blankCanvas);if(send)sendDraw('clear',{round:state.round});render();}
   function undoDrawing(){
@@ -424,7 +429,7 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
         });
       drawChannel=sb.channel('wrong-hand-draw:'+SESSION,{config:{broadcast:{self:false}}})
         .on('broadcast',{event:'segment'},function(msg){var p=msg.payload||{};if(Number(p.round)!==state.round||mode==='artist')return;addSegment(p.segment,false);})
-        .on('broadcast',{event:'sync'},function(msg){var p=msg.payload||{};if(Number(p.round)!==state.round||mode==='artist'||!Array.isArray(p.segments))return;drawingHistory=p.segments.slice(-6000);redrawCanvases();})
+        .on('broadcast',{event:'sync'},function(msg){var p=msg.payload||{};if(Number(p.round)!==state.round||mode==='artist'||!Array.isArray(p.segments))return;drawingHistory=p.segments.slice();redrawCanvases();})
         .on('broadcast',{event:'clear'},function(msg){var p=msg.payload||{};if(Number(p.round)!==state.round)return;clearDrawing(false);})
         .on('broadcast',{event:'request-drawing'},function(msg){if(mode==='artist'&&Number((msg.payload||{}).round)===state.round)syncDrawing();})
         .subscribe(function(status){
