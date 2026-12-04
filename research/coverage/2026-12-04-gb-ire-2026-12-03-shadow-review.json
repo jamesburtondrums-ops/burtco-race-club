@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-04",
+  "race_date": "2026-12-03",
+  "observed_at": "2026-12-04T09:46:27Z",
+  "scope": "shadow research; aggregate references only",
+  "sources": [
+    "https://www.irishracing.com/raceresults/Thu-3rd-Dec-2026",
+    "https://www.sportinglife.com/racing/meeting/2026-12-03/thurles/122894",
+    "https://www.sportinglife.com/racing/results/2026-12-03/thurles/951345/thurles-novice-handicap-hurdle-0-100",
+    "https://www.irishracing.com/hong-kong-racecards/Thu-3rd-Dec-2026/Thurles/1425",
+    "https://www.irishracing.com/fast-results/Thu-3rd-Dec-2026/Thurles",
+    "https://www.racingpost.com/news/people/jockeys/sean-leveys-nine-day-improper-riding-ban-overturned-as-panel-finds-no-evidence-he-deliberately-caused-interference-aGbZH1r5wA6g/"
+  ],
+  "coverage": {
+    "course": "Thurles",
+    "race_times": [
+      "11:30",
+      "12:05",
+      "12:40",
+      "13:15",
+      "13:50",
+      "14:25",
+      "15:00",
+      "15:33"
+    ],
+    "race_references": 8,
+    "starter_references": 103,
+    "rights_cleared_runner_rows": 0,
+    "achieved_figures": 0,
+    "frozen_cards": 0,
+    "cumulative_unique": null
+  },
+  "findings": [
+    "Different going descriptions for chase and hurdle on same course: store by race code, not meeting alone.",
+    "Three races at same hurdle distance have different class/eligibility; elapsed times are not sectional pars.",
+    "14:25 running comments illustrate changing leadership and late progress; do not infer habitual style or quantified finishing speed from one run.",
+    "Racecard equipment and first handicap flags are distinct; verify starter status and pre-off capture before use.",
+    "Disciplinary appeal reported 4 December illustrates need for versioned incident adjudication; separate observed interference from intent and sanction."
+  ],
+  "experiment": {
+    "status": "proposed_not_fitted",
+    "baseline": "normalize complete odds at fixed pre-off cutoff",
+    "features": "historical eligible rider pool, trainer rider frequency, mount quality, claim, availability, race code, class, yard volume",
+    "model": "race softmax with log market probability offset and regularized coefficients",
+    "validation": "chronological race-grouped holdouts; paired log loss, Brier, top1/3/5, calibration; block bootstrap by day; freeze before off",
+    "guard": "no arbitrary bonuses; no retrospective prediction; no changes to A/B1 or ledger"
+  },
+  "blockers": [
+    "public repository; no verified private rights-cleared archive",
+    "no complete timestamped market histories or cumulative deduplication",
+    "no official achieved figures or sectional pars verified"
+  ],
+  "next": "collect full field histories and compare code-specific going, pace and rider effects; verify data rights and private storage"
+}
