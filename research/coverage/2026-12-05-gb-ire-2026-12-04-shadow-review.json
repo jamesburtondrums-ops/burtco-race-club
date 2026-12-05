@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-05",
+  "observed_at": "2026-12-05T09:06:57Z",
+  "scope": "post-race shadow methodology only",
+  "race_date": "2026-12-04",
+  "references": [
+    {
+      "race": "Dundalk 16:55",
+      "starters": 11,
+      "url": "https://www.sportinglife.com/racing/results/2026-12-04/dundalk/952155/christmas-party-nights-at-dundalk-stadium-handicap"
+    },
+    {
+      "race": "Dundalk 18:00",
+      "starters": 9,
+      "url": "https://www.thesun.co.uk/sport/horseracing/results/2026-12-04/dundalk/18%3A00"
+    },
+    {
+      "race": "Dundalk 19:00",
+      "starters": 13,
+      "url": "https://www.thesun.co.uk/sport/horseracing/results/2026-12-04/dundalk/19%3A00"
+    },
+    {
+      "race": "Dundalk 20:00",
+      "starters": 14,
+      "url": "https://www.thesun.co.uk/sport/horseracing/results/2026-12-04/dundalk/20%3A00"
+    },
+    {
+      "race": "Dundalk 20:30",
+      "starters": 6,
+      "url": "https://www.racingpost.com/results/1138/dundalk-aw/2026-12-04/934568/"
+    }
+  ],
+  "coverage": {
+    "race_references": 5,
+    "starter_references": 53,
+    "rights_cleared_runner_rows": 0,
+    "verified_achieved_figures": 0,
+    "frozen_cards": 0,
+    "cumulative_unique": null
+  },
+  "findings": [
+    "Separate slow break from external interference; both can occur in one run. Do not infer habitual style from a single observation.",
+    "First-time tongue tie is a distinct equipment transition, not evidence of causal improvement. Include all exposed losers in future tests.",
+    "Apprentice-only race eligibility constrains booking opportunities.",
+    "Result pages can display pre-race form commentary beside post-race results; assign explicit temporal semantics to each field.",
+    "Overweight and claim must be separate fields; missing achieved ratings remain unknown."
+  ],
+  "experiment": {
+    "baseline": "normalized full-field odds at predeclared pre-off cutoff",
+    "challenger": "race-softmax with log market probability offset and regularized booking rarity and mount-quality-adjusted rider effect",
+    "controls": [
+      "eligible available riders",
+      "trainer usual riders",
+      "claims",
+      "race code/class",
+      "trainer volume",
+      "price",
+      "headgear"
+    ],
+    "validation": "chronological race-grouped holdouts; train-only shrinkage; paired race-day bootstrap; top1/top3/top5, log loss, Brier, calibration, coverage and sensitivity; no fit today",
+    "status": "proposed only"
+  },
+  "blockers": [
+    "repository public; no rights-cleared private runner archive verified",
+    "no complete timestamped pre-off market histories",
+    "cumulative deduplication outstanding",
+    "no separate Space returned"
+  ],
+  "preservation": "No model, live tips or ledger changes."
+}
