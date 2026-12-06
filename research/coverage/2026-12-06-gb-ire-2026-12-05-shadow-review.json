@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-06",
+  "observed_at": "2026-12-06T09:01:25Z",
+  "scope": "post-race source reference review; not prospective predictions",
+  "race_date": "2026-12-05",
+  "references": [
+    {
+      "course": "Navan",
+      "time": "11:37",
+      "starters": 17,
+      "url": "https://www.racingpost.com/results/193/navan/2026-12-05/934635/"
+    },
+    {
+      "course": "Navan",
+      "time": "12:12",
+      "starters": 17,
+      "url": "https://www.racingpost.com/results/193/navan/2026-12-05/935103/"
+    },
+    {
+      "course": "Navan",
+      "time": "13:55",
+      "starters": 19,
+      "url": "https://www.racingpost.com/results/193/navan/2026-12-05/934233/"
+    },
+    {
+      "course": "Navan",
+      "time": "14:30",
+      "starters": 14,
+      "url": "https://www.racingpost.com/results/193/navan/2026-12-05/934639/"
+    }
+  ],
+  "research": [
+    "Divided maiden races provide a matched-distance comparison opportunity, but elapsed times do not identify sectional finishing strength. Keep divisions separate in race identifiers.",
+    "Handicap analysis must retain minimum weight, out-of-handicap pounds, overweight and claim as separate fields; reconcile card nominal weight with result physical weight.",
+    "A pulled-up runner is an actual starter, not a withdrawal; retain in full-field denominator.",
+    "First-time hood on a losing runner illustrates why equipment changes require all-runner cohorts, not winner-only case studies.",
+    "For jockey-booking experiment use race-conditional softmax with log normalized as-at market probability offset, regularized booking coefficient, training-only feature estimates, date-block holdouts and paired race-day bootstrap; SP-only results are descriptive and not as-at validation."
+  ],
+  "coverage": {
+    "race_references": 4,
+    "starter_references": 67,
+    "rights_cleared_runner_records": 0,
+    "achieved_figures": 0,
+    "sectional_pars": 0,
+    "frozen_cards": 0,
+    "cumulative_unique": null
+  },
+  "blockers": [
+    "Public repository; no rights-cleared private runner archive verified",
+    "No sufficient timestamped market and booking histories verified",
+    "No stewards notes or sectionals verified this run"
+  ],
+  "validation": "Not run; no measured gains",
+  "preservation": "No changes to A/B1, live tips or ledger"
+}
