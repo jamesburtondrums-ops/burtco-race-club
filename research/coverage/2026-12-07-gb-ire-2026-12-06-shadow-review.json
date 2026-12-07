@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "review_date": "2026-12-06",
+  "races_reviewed": 4,
+  "starter_references": 36,
+  "sources": [
+    "https://www.attheraces.com/results/06-December-2026",
+    "https://www.sportinglife.com/racing/meeting/2026-12-06/huntingdon/122964",
+    "https://www.horseracing.net/results/cork/06-12-26"
+  ],
+  "race_references": [
+    "Huntingdon 12:15",
+    "Huntingdon 12:45",
+    "Huntingdon 13:18",
+    "Cork 11:55"
+  ],
+  "findings": [
+    "Conditional jockey eligibility must constrain booking rarity.",
+    "Same-distance maiden and handicap winning times are not interchangeable performance pars.",
+    "Cork non-finisher status needs explicit reconciliation; do not infer reason."
+  ],
+  "archive_audit": {
+    "races": 15,
+    "results": 106,
+    "cross_checked_results": 106,
+    "pace": 82,
+    "running_observation": 83,
+    "bha_performance": 0,
+    "sectionals": 0,
+    "assessments": 0,
+    "odds_rows": 0
+  },
+  "new_runner_records": 0,
+  "validation": "Blocked by absent pre-off odds and frozen assessments. Archive counts are rows, not proof of full-field completeness or rights clearance.",
+  "next_experiment": "Capture full-field odds at fixed pre-off cutoff; estimate booking rarity from eligible prior rides only; fit regularised market-offset race softmax on chronological training folds, evaluate paired log loss and Brier plus top-k and calibration on untouched races.",
+  "scope": "Shadow documentation only; A/B1 unchanged; Dundalk excluded."
+}
