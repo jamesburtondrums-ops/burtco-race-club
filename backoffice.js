@@ -37,6 +37,15 @@ function render(report){
   card('Win strike rate',percent(tot.winStrikeRate),(tot.winners||0)+' winners from '+(tot.knownResults||0)+' finished selections'),
   card('E/W place strike rate',percent(tot.ewPlaceRate),'Only runners with known qualifying place terms')
  ].join('')+'</div>';
+ const replay=report.paperPriceComparison;
+ const priceComparison=replay?'<section class="sheet"><div class="section-title"><div><h2>Paper returns by price</h2>'+
+ '<p>'+esc(replay.priced)+' matched singles · '+esc(replay.voided)+' void · '+esc(replay.excluded)+' excluded</p></div></div>'+
+ '<div class="metric-grid">'+[
+  card('Reported SP',signed(replay.sp.profit),percent(replay.sp.roiPercent)+' ROI on matched singles'),
+  card('Tracker scenario',signed(replay.display.profit),percent(replay.display.roiPercent)+' ROI on the same singles'),
+  card('Original quoted price',signed(replay.originalQuote.profit),percent(replay.originalQuote.roiPercent)+' ROI on '+replay.originalQuote.count+' exact-quote singles'),
+  card('SP on exact-quote singles',signed(replay.sameQuoteCohortSP.profit),percent(replay.sameQuoteCohortSP.roiPercent)+' ROI on the same exact-quote singles')
+ ].join('')+'</div><p class="research-disclaimer">Paper calculations use recorded stakes and place terms. Quote availability and bookmaker settlement were unverified. Lucky 15 tickets are outside this comparison.</p></section>':'';
  const chart='<section class="sheet"><div class="section-title"><div><h2>Daily performance</h2><p>Daily profit/loss and running-bank progression</p></div><span>'+days.length+' recorded day'+(days.length===1?'':'s')+'</span></div>'+
   '<div class="performance-grid"><div class="pl-chart">'+days.map(d=>{
     const pl=Number(d.settledProfit)||0;
@@ -176,7 +185,7 @@ function render(report){
   '<tbody>'+(evidenceRows||'<tr><td colspan="6">No current selections.</td></tr>')+'</tbody></table></div>'+
   '<p class="research-disclaimer">'+esc(accuracy.promotionRule||'No new predictor features before chronological held-out validation')+'</p>'+
   '<p class="research-disclaimer">Public racecards are useful for human research. Free viewing does not imply permission to bulk copy, scrape or train on a publisher\'s content. Historical SP-based backtests are exploratory, not proof that the early-price tips beat the market.</p></section>';
-  $('report-content').innerHTML=cards+chart+table+changes+accuracyPanel+trainerPanel+externalPanel+researchPanel+standards;
+  $('report-content').innerHTML=cards+priceComparison+chart+table+changes+accuracyPanel+trainerPanel+externalPanel+researchPanel+standards;
  $('report-content').hidden=false;
  $('report-loading').hidden=true;
 }

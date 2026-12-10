@@ -35,3 +35,12 @@ const noModel=structuredClone(races);
 for(const row of noModel)for(const entrant of row.runners)delete entrant.modelWinProbability;
 assert.equal(evaluateHeldOutRaces(noModel,{minRaces:50,minTestRaces:9}).status,'no_comparable_model_forecasts','No invented model accuracy');
 console.log('PASS: chronological whole-date holdout, normalized market baseline, probability scoring and leakage gates');
+
+const decided=structuredClone(races);
+decided[0].decisionAt='2025-03-01T13:01:00Z';
+decided[0].runners[0].marketQuoteAt='2025-03-01T13:02:00Z';
+assert.equal(evaluateHeldOutRaces(decided,{minRaces:50,minTestRaces:9}).totalValidRaces,59,'The market quote must already be available at the recorded decision time');
+decided[0].runners[0].marketQuoteAt='2025-03-01T13:00:00';
+assert.equal(evaluateHeldOutRaces(decided,{minRaces:50,minTestRaces:9}).totalValidRaces,59,'A local time with no offset cannot verify chronology');
+decided[0].runners[0].marketQuoteAt='2025-03-01T13:01:00Z';
+assert.equal(evaluateHeldOutRaces(decided,{minRaces:50,minTestRaces:9}).totalValidRaces,60,'A quote recorded exactly at decision is eligible');

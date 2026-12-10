@@ -11,7 +11,7 @@ import manualRaceTimeEvidence from '../../_private/racing-manual-sectionals-exam
 import {analyseFurlongTrail,compareClosing} from '../../_lib/race-time-analysis.mjs';
 import {auditSelectionEvidence} from '../../_lib/accuracy-audit.mjs';
 import {isAuthed,reply} from '../../_lib/backoffice-auth.mjs';
-import {dailyReports,tuningNotes} from '../../_lib/backoffice-stats.mjs';
+import {comparePaperPrices,dailyReports,tuningNotes} from '../../_lib/backoffice-stats.mjs';
 import {researchCoverage,chronologicalAssessment,historicalPriceAudit} from '../../_lib/race-research.mjs';
 
 export async function onRequestGet({request,env}){
@@ -35,7 +35,7 @@ export async function onRequestGet({request,env}){
   const latest=days.at(-1)||null;
   return reply({
    ok:true,generatedAt:new Date().toISOString(),source:'Published paper-bet ledger plus private daily snapshots',
-   overview:latest?.cumulative||null,daily:days,tuning:changes,archiveDays:(history.days||[]).length,
+   overview:latest?.cumulative||null,daily:days,paperPriceComparison:comparePaperPrices(ledger.entries||[]),tuning:changes,archiveDays:(history.days||[]).length,
    research:{
     coverage:researchCoverage(ledger,historicalRuns.runs||[]),
     accuracy:auditSelectionEvidence(race),
