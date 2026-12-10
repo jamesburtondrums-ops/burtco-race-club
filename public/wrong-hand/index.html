@@ -43,6 +43,22 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
 body.projector-mode main{max-width:none;padding:10px 20px}body.projector-mode #app>header{display:none}.projectorDraw{max-width:min(100%,calc((100dvh - 230px)*1.6));margin:8px auto}.projectorTop{max-width:none}.projectorTop h1{font-size:clamp(26px,4vw,56px)}.projectorTop .timer{font-size:clamp(36px,5vw,65px)}
 /* Seasonal theme; preserve existing canvas geometry. */
 body{background:radial-gradient(circle at 15% 0%,#fff 0,transparent 38%),linear-gradient(145deg,#f9e1df,#e2f0e6 55%,#fff0cb);background-attachment:fixed}header i{color:#a51f2d}.hero h1{color:#a51f2d;text-shadow:2px 2px #fff}.hero .eyebrow{color:#a51f2d}.wrongHand{border-color:#d9b84e}.hero:after{content:"CHRISTMAS SPECIAL";display:inline-block;background:#a51f2d;color:white;padding:8px 16px;border-radius:8px;font-weight:900;letter-spacing:2px}
+/* BEGIN removable Christmas lobby decorations */
+#lobby{position:relative;isolation:isolate}
+#lobby .hero,#lobby .grid,#lobby .buttons{position:relative;z-index:1}
+#lobby .hero{text-align:center;padding:22px clamp(18px,8vw,100px) 12px}
+#lobby .hero p{margin-inline:auto}
+#lobby .hero h1{font-family:'Cooper Black','Arial Rounded MT Bold','Comic Sans MS',cursive;font-weight:900;font-size:clamp(48px,9vw,116px);line-height:.94;letter-spacing:-.04em;color:#b51f32;text-shadow:0 3px #fff,0 6px #145b3a,0 9px 16px #183f3330;transform:rotate(-3deg);margin:22px 0}
+#lobby .hero:after{font-family:'Arial Rounded MT Bold','Trebuchet MS',sans-serif;background:#17603d;border:2px solid #e8bd58;box-shadow:0 4px 12px #173c2820;transform:rotate(2deg)}
+.christmas-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.christmas-snow span{position:absolute;left:var(--x);top:-40px;color:white;font-size:var(--size);text-shadow:0 0 5px #426f8e,0 0 1px #426f8e;animation:christmas-fall var(--duration) var(--delay) linear infinite;opacity:.85}
+@keyframes christmas-fall{from{transform:translate3d(0,-30px,0) rotate(0deg)}to{transform:translate3d(34px,calc(100vh + 80px),0) rotate(330deg)}}
+.christmas-cane{position:absolute;top:25px;width:clamp(35px,9vw,112px);z-index:0;pointer-events:none;filter:drop-shadow(0 5px 5px #173c2820)}
+.christmas-cane svg{width:100%;height:auto;display:block}.cane-left{left:0;transform:rotate(-20deg)}.cane-right{right:0;transform:scaleX(-1) rotate(-20deg)}
+#lobby #startGame{background:linear-gradient(135deg,#b91f35,#8e1528);color:white;border:2px solid #f4d784;font-weight:900}
+@media(max-width:600px){#lobby .hero{padding-inline:28px}#lobby .hero h1{font-size:clamp(43px,11vw,65px)}.christmas-cane{top:48px;width:36px}#lobby .hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.christmas-snow span{animation:none;top:calc(var(--x)*.9)}}
+/* END removable Christmas lobby decorations */
 </style>
 </head>
 <body>
@@ -59,6 +75,7 @@ body{background:radial-gradient(circle at 15% 0%,#fff 0,transparent 38%),linear-
   </div>
 
   <section id="lobby" class="screen">
+<div class="christmas-snow" aria-hidden="true"><span style="--x:4%;--duration:9s;--delay:-0s;--size:12px">❄</span><span style="--x:41%;--duration:10s;--delay:-1.7s;--size:18px">❄</span><span style="--x:78%;--duration:11s;--delay:-3.4s;--size:24px">❄</span><span style="--x:15%;--duration:12s;--delay:-5.1s;--size:30px">❄</span><span style="--x:52%;--duration:13s;--delay:-6.8s;--size:36px">❄</span><span style="--x:89%;--duration:14s;--delay:-8.5s;--size:12px">❄</span><span style="--x:26%;--duration:15s;--delay:-10.2s;--size:18px">❄</span><span style="--x:63%;--duration:16s;--delay:-11.9s;--size:24px">❄</span><span style="--x:0%;--duration:9s;--delay:-13.6s;--size:30px">❄</span><span style="--x:37%;--duration:10s;--delay:-15.299999999999999s;--size:36px">❄</span><span style="--x:74%;--duration:11s;--delay:-17s;--size:12px">❄</span><span style="--x:11%;--duration:12s;--delay:-18.7s;--size:18px">❄</span><span style="--x:48%;--duration:13s;--delay:-20.4s;--size:24px">❄</span><span style="--x:85%;--duration:14s;--delay:-22.099999999999998s;--size:30px">❄</span><span style="--x:22%;--duration:15s;--delay:-23.8s;--size:36px">❄</span><span style="--x:59%;--duration:16s;--delay:-25.5s;--size:12px">❄</span><span style="--x:96%;--duration:9s;--delay:-27.2s;--size:18px">❄</span><span style="--x:33%;--duration:10s;--delay:-28.9s;--size:24px">❄</span><span style="--x:70%;--duration:11s;--delay:-30.599999999999998s;--size:30px">❄</span><span style="--x:7%;--duration:12s;--delay:-32.3s;--size:36px">❄</span><span style="--x:44%;--duration:13s;--delay:-34s;--size:12px">❄</span><span style="--x:81%;--duration:14s;--delay:-35.699999999999996s;--size:18px">❄</span><span style="--x:18%;--duration:15s;--delay:-37.4s;--size:24px">❄</span><span style="--x:55%;--duration:16s;--delay:-39.1s;--size:30px">❄</span></div><div class="christmas-cane cane-left" aria-hidden="true"><svg viewBox="0 0 100 180" focusable="false"><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#8c1624" stroke-width="28" stroke-linecap="round"/><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#fff8e9" stroke-width="23" stroke-linecap="round"/><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#cf2539" stroke-width="23" stroke-dasharray="13 15"/></svg></div><div class="christmas-cane cane-right" aria-hidden="true"><svg viewBox="0 0 100 180" focusable="false"><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#8c1624" stroke-width="28" stroke-linecap="round"/><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#fff8e9" stroke-width="23" stroke-linecap="round"/><path d="M72 166V48a32 32 0 0 0-64 0v9" fill="none" stroke="#cf2539" stroke-width="23" stroke-dasharray="13 15"/></svg></div>
     <div class="hero">
       <span class="eyebrow">CHRISTMAS SPECIAL · A BURTCO PUB GAME</span>
       <h1>WRONG<br>HAND!</h1>
