@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173c28">
-<title>WRONG HAND! — BURTCO Pub Games</title>
+<title>WRONG HAND! — Christmas Special</title>
 <style>
 :root{font-family:'Trebuchet MS',Arial,sans-serif;background:#f7f1df;color:#17261f;--green:#173c28;--deep:#10231a;--gold:#f2c75c;--gold2:#e8a93b;--paper:#fffdf8;--muted:#607267;--line:#173c2825}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#fff7d6 0,transparent 34%),linear-gradient(160deg,#f8f1dc,#e7f1df 55%,#f8e8cf);color:#17261f;background-attachment:fixed;min-height:100vh}
@@ -41,6 +41,8 @@ header b{font-family:Georgia,serif;font-style:italic;font-size:25px;color:var(--
 .artistCanvasArea .drawCanvas,.drawCanvas{width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
 @media(orientation:landscape) and (max-height:620px){body.artist-mode main{padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}.artistLandscape{grid-template-columns:minmax(120px,24%) minmax(0,1fr)}.artistCanvasArea .drawStage{width:min(100%,calc((100dvh - 86px)*1.6));height:auto;min-height:0;max-height:none}.artistInfo .artistWord strong{font-size:clamp(16px,3.5vw,30px)}.artistCanvasArea .drawCanvas{height:auto;aspect-ratio:8/5}.artistCanvasArea .drawTools{margin-top:5px}}
 body.projector-mode main{max-width:none;padding:10px 20px}body.projector-mode #app>header{display:none}.projectorDraw{max-width:min(100%,calc((100dvh - 230px)*1.6));margin:8px auto}.projectorTop{max-width:none}.projectorTop h1{font-size:clamp(26px,4vw,56px)}.projectorTop .timer{font-size:clamp(36px,5vw,65px)}
+/* Seasonal theme; preserve existing canvas geometry. */
+body{background:radial-gradient(circle at 15% 0%,#fff 0,transparent 38%),linear-gradient(145deg,#f9e1df,#e2f0e6 55%,#fff0cb);background-attachment:fixed}header i{color:#a51f2d}.hero h1{color:#a51f2d;text-shadow:2px 2px #fff}.hero .eyebrow{color:#a51f2d}.wrongHand{border-color:#d9b84e}.hero:after{content:"CHRISTMAS SPECIAL";display:inline-block;background:#a51f2d;color:white;padding:8px 16px;border-radius:8px;font-weight:900;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -58,7 +60,7 @@ body.projector-mode main{max-width:none;padding:10px 20px}body.projector-mode #a
 
   <section id="lobby" class="screen">
     <div class="hero">
-      <span class="eyebrow">A BURTCO PUB GAME</span>
+      <span class="eyebrow">CHRISTMAS SPECIAL · A BURTCO PUB GAME</span>
       <h1>WRONG<br>HAND!</h1>
       <p>One artist. One secret word. Eight teams racing to buzz first — while the artist attempts to draw with their <strong>less dominant hand.</strong></p>
     </div>
@@ -237,7 +239,7 @@ body.projector-mode main{max-width:none;padding:10px 20px}body.projector-mode #a
 <script>
 (function(){
   var teams=Array.from({length:8},function(_,i){return {name:'Team '+(i+1),score:0};});
-  var words=["SAGGY BOOBS","FARTING DOG","HAIRY ARMPIT","DRUNK SANTA","BUILDERS' BUM","POLE DANCING","FAT CAT","BANANA HAMMOCK","MAN ON THE TOILET","BALD WOMAN","DOUBLE CHIN","NOSE PICKING","DANCING CHICKEN","BEER BELLY","FLASHER","DOGGY BUM","GRANNY IN A BIKINI","SMELLY FEET","WEDGIE","EXPLODING TOILET","FALSE TEETH","BUM CRACK","PUKING MAN","HAIRY NIPPLES","TURKEY WEARING GLASSES","STRIPPER","DOG HUMPING A LEG","MAN IN A BRA","COW FARTING","UGLY BABY"];
+  var words=["DRUNK SANTA","FARTING REINDEER","MELTING SNOWMAN","SANTA STUCK IN A CHIMNEY","TURKEY WEARING A SANTA HAT","ELF ON THE TOILET","SANTA'S BELLY","REINDEER POO","SNOWMAN IN A BIKINI","DANCING CHRISTMAS PUDDING","SANTA IN HIS PANTS","CHRISTMAS CRACKER","DRUNK ELF","RUDOLPH PICKING HIS NOSE","BURNT TURKEY","SANTA'S HAIRY BUM","PENGUIN ICE SKATING","SNOWMAN FARTING","GRANDMA KISSING SANTA","REINDEER ON THE TOILET","SANTA POLE DANCING","CHRISTMAS JUMPER","ELF WITH A BEER BELLY","TURKEY RUNNING AWAY","SANTA SUNBATHING","GINGERBREAD MAN","SNOWMAN'S WILLY","REINDEER WEARING PANTS","SANTA BEING SICK","CHRISTMAS TREE ON FIRE"];
   var state={phase:'lobby',round:1,artist:0,team:1,time:60,running:false,buzzed:null,word:words[0]};
   var ticker=null,heartbeat=null,mode='host';
   var sb=null,gameChannel=null,drawChannel=null,gameConnected=false,drawConnected=false;
