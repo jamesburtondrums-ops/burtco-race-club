@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "review_date": "2026-12-11",
+  "course": "Cheltenham",
+  "sources": [
+    "https://www.attheraces.com/results/11-December-2026",
+    "https://www.irishracing.com/raceresults/Fri-11th-Dec-2026/Cheltenham",
+    "https://www.horseracingbetting.co.uk/results/2026-12-11/",
+    "https://www.horseracing.net/results/cheltenham/11-12-26"
+  ],
+  "coverage": {
+    "races_reviewed": 4,
+    "starter_references": 22,
+    "private_imports": 0,
+    "verified_achieved_figures": 0,
+    "frozen_cards": 0
+  },
+  "findings": [
+    "Matched advertised hurdle distances and class: winning times differ by 3.36 seconds; no sectional or ability inference.",
+    "Rail movements reported; preserve advertised distance and rail adjustment separately, verify whether distance already includes adjustment.",
+    "Retain nonfinishers in market denominator. Claim must not be double deducted.",
+    "Third-place SP in novice chase differs across providers; quarantine that race for strict price validation."
+  ],
+  "market_reference": {
+    "status": "illustrative retrospective SP only; not independent or as-at; price discrepancy unresolved",
+    "mean_logloss": 1.3039615239571263,
+    "mean_race_brier": 0.7344217653057099,
+    "top1": 2,
+    "top3": 4,
+    "top5": 4
+  },
+  "blockers": [
+    "Supabase connection timeout",
+    "No accessible ChatGPT Space",
+    "No source reuse clearance for runner archive"
+  ],
+  "next": "Chronological booking rarity using prior trainer rider counts, market offset conditional softmax, training-only shrinkage and availability/claim controls; report coverage and held-out paired race metrics. No live changes."
+}
